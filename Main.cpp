@@ -159,7 +159,7 @@ std::uint32_t MakeBVH(std::uint32_t begin, std::uint32_t end, const CachedData& 
 	Vector3 min{ INFINITY, INFINITY, INFINITY };
 	Vector3 max{ -INFINITY, -INFINITY, -INFINITY };
 
-	// 재귀 방향에 따라서 min, max 다시 안 구해도 됨
+	// 재귀 방향에 따라서 min, max 다시 안 구해도 됨 -->> todo: 오류임 수정해야됨
 	switch (cachedData.recursionWay)
 	{
 	case Way::NONE:
@@ -200,13 +200,13 @@ std::uint32_t MakeBVH(std::uint32_t begin, std::uint32_t end, const CachedData& 
 
 	if (end - begin <= LEAF_LIMITS)
 	{
-		g_nodes.push_back(BVHNode{ AABB::MakeWithMinMax(min, max), 0, 0, begin, end - begin });
+		g_nodes.push_back({ AABB::MakeWithMinMax(min, max), 0, 0, begin, end - begin });
 
 		return static_cast<std::uint32_t>(g_nodes.size() - 1);
 	}
 
 	std::uint32_t currentNodeIndex = static_cast<std::uint32_t>(g_nodes.size());
-	g_nodes.push_back(BVHNode{ AABB::MakeWithMinMax(min, max), 0, 0, 0, 0 });
+	g_nodes.push_back({ AABB::MakeWithMinMax(min, max), 0, 0, 0, 0 });
 
 	float lengthX = centerMax.x - centerMin.x;
 	float lengthY = centerMax.y - centerMin.y;
